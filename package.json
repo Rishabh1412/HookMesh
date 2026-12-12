@@ -8,6 +8,8 @@
   },
   "scripts": {
     "migrate": "tsx --env-file=.env src/db/migrate.ts",
+    "dev": "tsx watch --env-file=.env src/api/index.ts",
+    "worker": "tsx --env-file=.env src/worker/index.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -25,7 +27,7 @@
   "homepage": "https://github.com/Rishabh1412/HookMesh#readme",
   "description": "",
   "dependencies": {
-    "fastify": "^5.12.8",
+    "fastify": "^5.12.9",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "undici": "^8.14.0",
