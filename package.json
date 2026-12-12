@@ -7,6 +7,7 @@
     "test": "test"
   },
   "scripts": {
+    "migrate": "tsx --env-file=.env src/db/migrate.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
