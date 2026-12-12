@@ -1,11 +1,15 @@
-import { request } from "undici";
 import { config } from "../config.js";
 import { pool } from "../db/pool.js";
 import { withTransaction } from "../db/tx.js";
 import { decryptSecret } from "../lib/crypto.js";
 import { signPayload } from "../lib/signing.js";
+import fs from "node:fs";
+import { Agent, request } from "undici";
 
 const encryptionKey = Buffer.from(config.ENCRYPTION_KEY, "base64");
+const dispatcher = config.DEV_CA_FILE
+    ? new Agent({ connect: { ca: fs.readFileSync(config.DEV_CA_FILE) } })
+    : undefined;
 const MAX_ATTEMPTS = 5;
 const RETRY_DELAY_SECONDS = 30; // placeholder, Step 12 mein backoff + jitter
 let running = true;
@@ -67,6 +71,7 @@ async function processDelivery(job: Job) {
             body,
             headersTimeout: 10_000,
             bodyTimeout: 10_000,
+            dispatcher,
         });
         statusCode = res.statusCode;
         snippet = await readSnippet(res.body);

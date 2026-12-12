@@ -10,6 +10,7 @@
     "migrate": "tsx --env-file=.env src/db/migrate.ts",
     "dev": "tsx watch --env-file=.env src/api/index.ts",
     "worker": "tsx --env-file=.env src/worker/index.ts",
+    "mock": "tsx bench/mock-receiver/server.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
